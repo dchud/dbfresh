@@ -39,6 +39,13 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["minor", "patch"]
+      # Security fixes for uv.lock packages (mostly transitive) otherwise
+      # arrive one PR per alert. Batch the minor/patch ones; a fix that
+      # needs a major version still gets its own PR.
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       # pytest-textual-snapshot 1.1.0 pins syrupy 4.8.0, which requires
       # pytest<9 -- incompatible with this project's pytest>=9.1.1, so the
